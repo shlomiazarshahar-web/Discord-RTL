@@ -1,0 +1,40 @@
+/* Discord RTL Patch -- injected with webContents.insertCSS (not blocked by CSP). */
+
+/* ---- Messages, replies, embeds: direction is set by rtl-renderer.js ---- */
+[data-discord-rtl] {
+    text-align: start !important;
+}
+
+/* Lists: move the bullet indent to the right side in RTL messages. */
+[data-discord-rtl="rtl"] ul,
+[data-discord-rtl="rtl"] ol {
+    margin-left: 0 !important;
+    margin-right: 16px !important;
+    padding-left: 0 !important;
+}
+
+/* Mentions and links read in their own direction ("@John", URLs stay intact). */
+[data-discord-rtl] [class*="mention"],
+[data-discord-rtl] a {
+    unicode-bidi: plaintext !important;
+}
+
+/* Code always stays left-to-right, also inside a Hebrew message. */
+[data-discord-rtl] pre,
+[data-discord-rtl] code,
+[data-discord-rtl] [class*="codeBlock"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
+}
+
+/* ---- Composer (message box) ----
+   Each line takes its direction from its first letter as you type:
+   a line starting in Hebrew goes right, a line starting in English stays left. */
+[data-slate-editor="true"] [data-slate-node="element"] {
+    unicode-bidi: plaintext !important;
+    text-align: start !important;
+}
+[data-slate-editor="true"] code {
+    unicode-bidi: isolate !important;
+}

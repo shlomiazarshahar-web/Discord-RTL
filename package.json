@@ -1,0 +1,11 @@
+{
+  "name": "discord-desktop-rtl-patch",
+  "version": "1.0.0",
+  "description": "Right-to-left (Hebrew/Arabic) support for the Discord desktop app on Windows",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node --test test/*.test.js"
+  }
+}
